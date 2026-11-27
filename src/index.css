@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@import "./styles/theme.css";
+@import "./styles/layout.css";
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); }
+#root {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+h1, h2 {
+  color: var(--text-h);
+  font-family: var(--heading);
+  font-weight: 700;
+  line-height: 1.2;
+}
+h1 {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  letter-spacing: -0.04em;
+  margin: 24px 0;
+}
+h2 { font-size: 1.45rem; margin: 0 0 8px; }
+p { margin: 0; }
+button, input, select, textarea { font: inherit; }
+a { color: var(--accent); }
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+code, .counter { font-family: var(--mono); }
+code {
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: var(--text-h);
+  background: var(--code-bg);
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
